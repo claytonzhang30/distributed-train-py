@@ -52,3 +52,5 @@ torchrun --nproc_per_node=4 examples/mnist_ddp.py
 ## License
 
 MIT
+
+<!-- history: 2026-06-07 -->
