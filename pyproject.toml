@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "distributed-train-py"
+version = "0.1.0"
+description = "Distributed training utilities — DDP, FSDP, pipeline parallelism, gradient accumulation, mixed precision"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "torchvision>=0.17",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-cov"]
+
+[project.scripts]
+dtrain = "dtrain.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["dtrain*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
